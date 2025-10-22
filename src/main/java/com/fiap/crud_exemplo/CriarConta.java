@@ -273,7 +273,8 @@ public class CriarConta extends javax.swing.JFrame {
             return;
         }
         
-        Usuario u = new Usuario(txtUsuario.getText(),String.valueOf(txtSenha.getPassword()));                       
+        String senhaCriptografada = EncriptadorSenha.hashPassword(String.valueOf(txtSenha.getPassword()));
+        Usuario u = new Usuario(txtUsuario.getText(),senhaCriptografada);                      
         
         ListaUsuarios.usuarios.set(linhaSelecionada, u);
         carregarDados();

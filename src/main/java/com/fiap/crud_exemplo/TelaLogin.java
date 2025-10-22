@@ -101,8 +101,8 @@ public class TelaLogin extends javax.swing.JFrame {
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap(18, Short.MAX_VALUE)
-                .addComponent(jLabel1)
+                .addContainerGap(15, Short.MAX_VALUE)
+                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel2)
@@ -115,7 +115,7 @@ public class TelaLogin extends javax.swing.JFrame {
                 .addComponent(btnEntrar)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(lblCriarConta)
-                .addContainerGap())
+                .addGap(28, 28, 28))
         );
 
         pack();
@@ -132,19 +132,26 @@ public class TelaLogin extends javax.swing.JFrame {
     }//GEN-LAST:event_lblCriarContaMouseClicked
 
     private void btnEntrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEntrarActionPerformed
-        Usuario u = new Usuario(txtUsuario.getText(),String.valueOf(txtSenha.getPassword()));
-        for(Usuario usuario : ListaUsuarios.usuarios){
-            if(usuario.getUsuario().equalsIgnoreCase(u.getUsuario()) && 
-                usuario.getSenha().equals(u.getSenha())){
-                Home jf = new Home();
-                jf.setVisible(true);
-                this.setVisible(false);
-                return;
-            }
-        }        
-        JOptionPane.showMessageDialog(this, "Dados de login inválidos","ERRO",ERROR_MESSAGE);        
+        Usuario u = new Usuario(txtUsuario.getText(),String.valueOf(txtSenha.getPassword()));       
+        
+        if(verificarUsuarioSenha(u)){
+            Home jf = new Home();
+            jf.setVisible(true);
+            this.setVisible(false);
+            return;
+        } else{
+            JOptionPane.showMessageDialog(this, "Dados de login inválidos","ERRO",ERROR_MESSAGE);
+        }            
+                
     }//GEN-LAST:event_btnEntrarActionPerformed
 
+    private boolean verificarUsuarioSenha(Usuario usuario){
+        for(Usuario u : ListaUsuarios.usuarios){
+            if(u.getUsuario().equalsIgnoreCase(usuario.getUsuario()) && EncriptadorSenha.checkPassword(usuario.getSenha(), u.getSenha()))
+                return true;
+        }
+        return false;
+    }
     /**
      * @param args the command line arguments
      */
